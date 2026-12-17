@@ -22,7 +22,7 @@ The demo contains a few feature flags built-in already, but the main goal is to 
 
 | Tool           | Minimum version | Required? |
 | -------------- | --------------- | --------- |
-| Node.js        | ^22.0.0         | ✅        |
+| Node.js        | >=22.12.0       | ✅        |
 | GNU Make       | _any_           | ✅        |
 | Docker         | ^29.0.0         |           |
 | Docker Compose | ^5.0.0          |           |
