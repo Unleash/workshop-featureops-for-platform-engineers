@@ -1,10 +1,12 @@
 # Dependabot configuration.
 #
-# The Backstage sample (`other-examples/backstage-with-unleash`) is pinned to an old Backstage
-# release on purpose, and it must stay on React Router 6: Dependabot once bumped `react-router` to
-# 8.x there, a second router copy next to `react-router-dom` 6, which broke the app's tests. A
-# sample is not worth that churn, so every dependency in that folder is ignored and version
-# updates are off (limit 0). Upgrade it by hand, together with Backstage itself.
+# The Backstage sample (`other-examples/backstage-with-unleash`) is upgraded by hand, one whole
+# Backstage release at a time (`backstage-cli versions:bump --release <version>`), and it must stay
+# on React Router 6: Dependabot once bumped `react-router` to 8.x there, a second router copy next
+# to `react-router-dom` 6, which broke the app's tests. A sample is not worth that churn, so every
+# dependency in that folder is ignored and version updates are off (limit 0). The `resolutions` in
+# its package.json pin the `@backstage/cli*` packages to their release versions: newer patch
+# releases of those packages need a newer CLI and crash the old one.
 #
 # The rest of the repository keeps GitHub's default behavior (security updates only).
 version: 2
