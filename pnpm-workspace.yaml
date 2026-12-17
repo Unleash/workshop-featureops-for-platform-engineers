@@ -22,6 +22,13 @@ packages:
 # an older major. pnpm does not, so check the npm fallback (`FORCE_PM=npm make install`).
 overrides:
   vite: 8.4.4
+  # Security fixes the parents' own ranges cannot reach (keep the root package.json
+  # `overrides` in step). tsup 8 asks for esbuild ^0.27 (GHSA-g7r4-m6w7-qqqr is fixed in
+  # 0.28.1); tsup 9 uses 0.28 but needs Node 22.18+. unleash-client pulls cacache 20, which
+  # asks for glob ^13 (glob/minimatch advisories fixed in glob 14); cacache 21 uses glob 14
+  # but needs Node 22.22.2+. Drop each line once the parent moves on.
+  'tsup>esbuild': ^0.28.2
+  'cacache>glob': ^14.0.6
 
 # --- Supply-chain hardening (pnpm 11 keeps these settings here, not in .npmrc) ---
 

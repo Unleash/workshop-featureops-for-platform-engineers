@@ -18,7 +18,13 @@
     "support/master-kill-switch"
   ],
   "overrides": {
-    "vite": "8.4.4"
+    "vite": "8.4.4",
+    "tsup": {
+      "esbuild": "^0.28.2"
+    },
+    "cacache": {
+      "glob": "^14.0.6"
+    }
   },
   "scripts": {
     "fmt": "prettier --write .",
