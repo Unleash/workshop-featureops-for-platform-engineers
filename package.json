@@ -8,7 +8,7 @@
   "author": "Wojciech Gawroński (wojtek.gawronski@getunleash.io)",
   "packageManager": "pnpm@11.8.0",
   "engines": {
-    "node": ">=22",
+    "node": ">=22.12",
     "pnpm": ">=11"
   },
   "workspaces": [
@@ -18,7 +18,13 @@
     "support/master-kill-switch"
   ],
   "overrides": {
-    "vite": "6.4.3"
+    "vite": "8.4.4",
+    "tsup": {
+      "esbuild": "^0.28.2"
+    },
+    "cacache": {
+      "glob": "^14.0.6"
+    }
   },
   "scripts": {
     "fmt": "prettier --write .",
@@ -40,6 +46,6 @@
     "prettier": "^3.4.2",
     "typescript": "^5.7.3",
     "typescript-eslint": "^8.20.0",
-    "vitest": "^4.1.11"
+    "vitest": "^5.1.2"
   }
 }

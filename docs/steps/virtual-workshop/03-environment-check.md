@@ -6,7 +6,7 @@ Get to a known-good state: your `.env` is filled, the sample app is running loca
 
 - [ ] Clone the repository.
 - [ ] Inside the repository, run `make workshop-pre-check`.
-  - It first checks Node.js (v22 or newer) and picks your package manager — `pnpm`, or `npm` when `pnpm` is missing or can't run — and prints which one and why.
+  - It first checks Node.js (v22.12 or newer) and picks your package manager — `pnpm`, or `npm` when `pnpm` is missing or can't run — and prints which one and why.
   - Then it installs dependencies and checks your machine is ready: the tools we need (`curl`, `jq`), that the app ports are free (`8080`/`8081`/`8090`/`8091`/`8400`/`8401`), and that no stray Unleash variables are lurking in your shell.
   - On Windows, run it from **WSL2** (with Node.js installed inside WSL) or **Git Bash** — see [README → Dependencies](../../../README.md#dependencies).
 

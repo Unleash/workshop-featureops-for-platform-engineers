@@ -4,7 +4,7 @@
 #
 # Confirms Node.js and the package manager the Makefile picked can actually run here, and says which
 # one it is — before `install` would fail halfway through with a less helpful error:
-#   1. Node.js is on PATH and is v22+ (the root package.json engines range)
+#   1. Node.js is on PATH and is v22.12+ (the root package.json engines range; Vite 8 needs it)
 #   2. the package manager the Makefile chose runs — pnpm, or the npm fallback (and why it fell back)
 #   3. on WSL, Node.js / npm / pnpm are Linux binaries, not the Windows ones borrowed through /mnt/c
 #      (Windows npm cannot work on WSL paths: "UNC paths are not supported")
@@ -60,18 +60,20 @@ esac
 # --- 1. Node.js -------------------------------------------------------------
 NODE_PATH="$(command -v node 2>/dev/null || true)"
 if [ -z "$NODE_PATH" ]; then
-  bad "Node.js is not installed — install v22 or newer (README.md → Dependencies), then re-run."
+  bad "Node.js is not installed — install v22.12 or newer (README.md → Dependencies), then re-run."
 elif borrowed_from_windows "$NODE_PATH"; then
   windows_binary_hint node "$NODE_PATH"
 else
   NODE_VERSION="$(run_quiet node --version)"
-  NODE_MAJOR="${NODE_VERSION#v}"; NODE_MAJOR="${NODE_MAJOR%%.*}"
+  NODE_MAJOR="${NODE_VERSION#v}"; NODE_MINOR="${NODE_MAJOR#*.}"
+  NODE_MAJOR="${NODE_MAJOR%%.*}"; NODE_MINOR="${NODE_MINOR%%.*}"
   if [ -z "$NODE_VERSION" ]; then
     bad "Node.js at ${NODE_PATH} does not run — is a version manager missing the version this repo pins?"
-  elif [ "$NODE_MAJOR" -ge 22 ] 2>/dev/null; then
+  elif [ "$NODE_MAJOR" -gt 22 ] 2>/dev/null \
+    || { [ "$NODE_MAJOR" -eq 22 ] && [ "$NODE_MINOR" -ge 12 ]; } 2>/dev/null; then
     ok "Node.js ${NODE_VERSION}"
   else
-    bad "Node.js ${NODE_VERSION} is too old — this repository needs v22 or newer."
+    bad "Node.js ${NODE_VERSION} is too old — this repository needs v22.12 or newer."
   fi
 fi
 
